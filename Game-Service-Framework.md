@@ -9,9 +9,9 @@
 ## Philosophy
 
 - Services are standalone singleton instances, registered by a service class
-- Configured dependencies are automatically resolved
-- Services are (in most use-cases) always available and ready to be used by service users
 - Service users configure their service dependencies at construction time
+    - Configured dependencies are automatically resolved
+- Services are (in most use-cases) always available and ready to be used by service users
 
 ## Limitations
 
