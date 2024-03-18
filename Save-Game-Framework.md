@@ -63,7 +63,7 @@
 
 - Polymorphic sub-object, created and maintained by `USaveGameService`
 - Knows about the used save game implementation and how data is written and read from it
-- Behavior classes used in different game environments are defined in via `USaveGameServiceSettings` in project settings:
+- Behavior classes used in different game environments are defined via `USaveGameServiceSettings` in project settings:
     - SaveLoadBehavior
     - PlayInStandaloneSaveLoadBehavior
     - PlayInEditorSaveLoadBehavior
