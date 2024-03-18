@@ -36,7 +36,8 @@
 
 ## Service Lifetime
 
-![WeekendUtils-GameService](https://github.com/barzb/UnrealWeekendUtils/assets/14543036/64610d88-b3b4-47a3-ac11-a33d7262954f)
+![WeekendUtils-GameService (1)](https://github.com/barzb/UnrealWeekendUtils/assets/14543036/7ce4278c-6c6f-450c-9f7b-d38938674889)
+
 
 ### StartService
 
