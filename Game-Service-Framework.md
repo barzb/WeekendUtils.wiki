@@ -110,7 +110,7 @@ void UCurrentSaveGame_VM::BeginUsage()
 
 ### When should something be a game service?
 
-- This depends entirely on your projects architecture, but here are some use-cases that match the philosophy of the framework:
+- This depends entirely on your project's architecture, but here are some use-cases that match the philosophy of the framework:
     - Systems that you would otherwise create a `UWorldSubsystem` for
     - Systems that process data of - or make decisions about - the state of the game world, like a scenario director, feature balancing system, ...
     - Systems that you want to mock for tests
