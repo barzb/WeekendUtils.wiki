@@ -84,7 +84,7 @@
 ### Inheriting FGameServiceUser
 
 - `FGameServiceUser` requires you to to evil multiple inheritance, but view it more like a class extension:
-```
+```cpp
 // Class declaration:
 class USaveGameList_VM: public UMVVMViewModelBase, public FGameServiceUser { ... };
 
