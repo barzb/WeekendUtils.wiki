@@ -47,7 +47,7 @@
 - The process of reading and deserializing a save game file to a `USaveGame` object, without restoring it's state
 - This is usually done at application start, to populate the list of save games the player can load from, and to determine the most recent save game for continuing
 
-# Architecture & Lifetime
+# Architecture
 
 ## USaveGameService
 
@@ -96,6 +96,80 @@ SaveSlotNames =
 
 ## Save Game Presets
 
+- Save game presets are data assets that contain an instanced `USaveGame` object plus (optionally) its header data
+- They can be created manually or via the Save Game Editor by converting the current save game to a preset
+- Presets should be located in the "DefaultSaveGamePresetFolder" that can be configured in the `USaveGameServiceSettings` in project settings
+- Presets are development only and not available in shipping builds
+- Presets can be loaded like save game files, but are part of the project files
+    - In the editor, presets can be loaded by the `EW_PlayInEditorSaveGame` utility widget
+- It is recommended to have only few presets, since they must be maintained as the game grows together with the saved data
+- Example presets:
+    - "100% Unlocked" restores a game state where all features are unlocked
+    - "Final Mission" restores a game state where all missions except the final one have been played, so developers can easily test it without grinding through multiple cheats first
+
+## Save Game Header
+
+- By default, custom save game headers are only supported by the `UModularSaveGame` implementation
+- Headers are supposed to provide meta information about the save game (like a compatibility version, when it was last saved or loaded, ...)
+- `FSimpleSaveGameHeaderData` is a default implementation that contains various meta information and which level the game was saved in
+    - This struct is used by the `UModularSaveGame`
+- It is recommended to think about which data to store here as early as possible, to avoid incompatibilities later on
+
+## Modular Save Game
+
+- `USaveGame` implementation that uses polymorphic subobjects called "SaveGameModules"
+- Supports custom header data (as described above)
+- Game systems and level objects can derive their runtime state objects from `USaveGameModule` and register them with the modular save game
+    - The state-keeper and the save game both keep a reference to the module
+    - The state-keeper reads its initial state from its state object after registering it
+    - The state-keeper updates the state at runtime so it is correctly saved each time the save game is saved
+- Modules provide delegates for when they are saved and restored, in case state-keepers need to implement custom logic for saving or restoring
+- Example module:
+```cpp
+UCLASS(DisplayName = "Scenario Service State")
+class WEEKENDSCENARIO_API UScenarioServiceState : public USaveGameModule
+{
+	GENERATED_BODY()
+
+public:
+	UScenarioServiceState()
+	{
+		DefaultModuleName = "ScenarioService";
+		ModuleVersion = 0;
+	}
+
+	UPROPERTY(SaveGame, VisibleAnywhere, meta = (ForceInlineRow, ShowOnlyInnerProperties))
+	TMap<FScenarioTaskId, FActiveScenarioTaskData> ScenarioTaskStates = {};
+};
+
+void UScenarioService::StartService()
+{
+	// Service stores the state like this in the header:
+	// UPROPERTY()
+	// TObjectPtr<UScenarioServiceState> CurrentState = nullptr;
+	
+	// Create the module, cache and then initialize the service with its data:
+	CurrentState = &UModularSaveGame::SummonModule<UScenarioServiceState>(*this, ServiceStateClass);
+}
+```
+
 # Debugging
 
+## EW_PlayInEditorSaveGame
+
+- ...
+
+## USaveGameEditor
+
+- ...
+
 # Project Integration
+
+## View Models
+
+- This plugin comes with some handy [view models](https://github.com/barzb/UnrealWeekendUtils/tree/main/Plugins/WeekendUtils/Source/WeekendUtils/Public/SaveGame/ViewModels) classes for save game slots, list and a status marker
+
+## USaveGameActorComponent & ULevelObjectRestorer
+
+- ...
+
