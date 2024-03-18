@@ -20,7 +20,7 @@
 - Currently not replicated (no multiplayer support)
 - Services that `ShutdownWithGameInstance` cannot have dependencies to services with `ShutdownWithWorld` lifetime
 
-# Architecture & Lifetime
+# Architecture
 
 ## Principles
 
