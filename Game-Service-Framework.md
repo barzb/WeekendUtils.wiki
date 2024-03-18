@@ -3,8 +3,8 @@
 ## Motivation
 
 - Subsystems with better control over lifetime, initialization order and dependencies
+    - Less validity checks and waiting for initialization
 - Mockable (for tests)
-- Less validity checks and waiting for initialization
 
 ## Philosophy
 
