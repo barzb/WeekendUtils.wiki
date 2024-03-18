@@ -84,18 +84,20 @@
 ### Inheriting FGameServiceUser
 
 - `FGameServiceUser` requires you to to evil multiple inheritance, but view it more like a class extension:
-`class USaveGameList_VM: public UMVVMViewModelBase, public FGameServiceUser { ... };`
-`USaveGameList_VM::USaveGameList_VM()`
-`{`
-	`ServiceDependencies.Add<USaveGameService>();`
+`
+class USaveGameList_VM: public UMVVMViewModelBase, public FGameServiceUser { ... };
+USaveGameList_VM::USaveGameList_VM()
+{
+	ServiceDependencies.Add<USaveGameService>();
 	// Also check out: 
-`}`
+}
 void UCurrentSaveGame_VM::BeginUsage()
 {
 	USaveGameService& TmpSaveGameService = UseGameService<USaveGameService>(this);
 	// Access service directly or store it as member:
 	SaveGameServiceStoragePtr = UseGameServiceAsPtr<USaveGameService>(this);
 }
+`
 - Service users can also configure SubsystemDependencies and OptionalSubsystemDependencies, but will have to call `WaitForDependencies()` since subsystems may be created at a later point
 
 ### When should something be a game service?
