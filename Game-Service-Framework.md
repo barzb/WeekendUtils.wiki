@@ -36,6 +36,7 @@
 
 ## Service Lifetime
 
+On first glance, this will look familiar to how Subsystems work:
 ![WeekendUtils-GameService (1)](https://github.com/barzb/UnrealWeekendUtils/assets/14543036/7ce4278c-6c6f-450c-9f7b-d38938674889)
 
 
