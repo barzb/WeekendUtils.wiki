@@ -4,7 +4,7 @@
 
 - Subsystems with better lifetime and dependency control
 - Mockable (for tests)
-- Less waiting for initialization
+- Less validity checks and waiting for initialization
 
 ## Philosophy
 
