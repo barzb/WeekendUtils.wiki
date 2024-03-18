@@ -109,4 +109,4 @@ void UCurrentSaveGame_VM::BeginUsage()
 
 ### Examples
 
-- Check out the WeekendUtilsTests module for implementation and usage examples
+- Check out the [WeekendUtilsTests](https://github.com/barzb/UnrealWeekendUtils/tree/main/Plugins/WeekendUtils/Source/WeekendUtilsTests/Private/GameService/Specs) module for implementation and usage examples
