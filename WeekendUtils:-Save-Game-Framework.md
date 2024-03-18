@@ -21,7 +21,7 @@
 - For big save games: Preload only header data to reduce memory usage
 - Improved save/load request handling: See `USaveGameService::ProcessPendingRequests`
 
-# Terminology of USaveGameService
+# Terminology
 
 ### Saving
 
