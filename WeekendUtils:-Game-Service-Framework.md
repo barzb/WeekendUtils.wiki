@@ -85,12 +85,15 @@
 
 - `FGameServiceUser` requires you to to evil multiple inheritance, but view it more like a class extension:
 ```
+// Class declaration:
 class USaveGameList_VM: public UMVVMViewModelBase, public FGameServiceUser { ... };
+
+// Class implementation:
 USaveGameList_VM::USaveGameList_VM()
 {
 	ServiceDependencies.Add<USaveGameService>();
-	// Also check out: 
 }
+
 void UCurrentSaveGame_VM::BeginUsage()
 {
 	USaveGameService& TmpSaveGameService = UseGameService<USaveGameService>(this);
