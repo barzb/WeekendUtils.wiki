@@ -87,10 +87,10 @@ On first glance, this will look familiar to how Subsystems work:
 - `FGameServiceUser` requires you to do evil multiple inheritance, but view it more like a class extension:
 ```cpp
 // Class declaration:
-class USaveGameList_VM: public UMVVMViewModelBase, public FGameServiceUser { ... };
+class UCurrentSaveGame_VM: public UMVVMViewModelBase, public FGameServiceUser { ... };
 
 // Class implementation:
-USaveGameList_VM::USaveGameList_VM()
+UCurrentSaveGame_VM::UCurrentSaveGame_VM()
 {
 	// (i) ServiceDependencies was inherited from FGameServiceUser
 	ServiceDependencies.Add<USaveGameService>();
