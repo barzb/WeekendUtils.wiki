@@ -13,7 +13,7 @@
 - Services are (in most use-cases) always available and ready to be used by service users
 - Service users configure their service dependencies at construction time
 
-## Restrictions
+## Limitations
 
 - Inheritance from `UGameServiceBase`
 - One service per service class
