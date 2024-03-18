@@ -124,6 +124,8 @@ SaveSlotNames =
     - The state-keeper reads its initial state from its state object after registering it
     - The state-keeper updates the state at runtime so it is correctly saved each time the save game is saved
 - Modules provide delegates for when they are saved and restored, in case state-keepers need to implement custom logic for saving or restoring
+- Properties of modules should be marked with the "SaveGame" UPROPERTY specifier
+- It is recommended to make relevant properties EditInstanceOnly, so they can be edited in the Save Game Editor (see section: Debugging)
 - Example module:
 ```cpp
 UCLASS(DisplayName = "Scenario Service State")
@@ -149,7 +151,7 @@ void UScenarioService::StartService()
 	// TObjectPtr<UScenarioServiceState> CurrentState = nullptr;
 	
 	// Create the module, cache and then initialize the service with its data:
-	CurrentState = &UModularSaveGame::SummonModule<UScenarioServiceState>(*this, ServiceStateClass);
+	CurrentState = &UModularSaveGame::SummonModule<UScenarioServiceState>(*this);
 }
 ```
 
@@ -157,11 +159,19 @@ void UScenarioService::StartService()
 
 ## EW_PlayInEditorSaveGame
 
-- ...
+![SCRN_20240318_135616_001](https://github.com/barzb/UnrealWeekendUtils/assets/14543036/507d5575-fda4-403f-8358-30a94ae2ecff)
+- Editor utility widget that can be found at `/Plugins/WeekendUtils/SaveLoad/EW_PlayInEditorSaveGame`
+- Can also be run via menu bar: Tools → Editor Utility Widgets → PIE SaveGame
+- When enabling the `Restore Custom SaveGame` checkbox, you can pick a local save game file or preset to restore when starting PIE
+    - This setting is saved locally only for your editor instance
+- 
 
 ## USaveGameEditor
 
-- ...
+![image](https://github.com/barzb/UnrealWeekendUtils/assets/14543036/e1051d75-3778-49ae-8ac6-fb4ce1d19920)
+- Can be opened via cheat: `Cheat.SaveGame.OpenEditor` or via `EW_PlayInEditorSaveGame` utility widget
+- Pressing `Edit Current Save Game` will display the currently loaded `USaveGame` object instance in the editor
+- You can `Convert to Preset` which will open a save-asset dialog pointing to the configured `DefaultSaveGamePresetFolder` (project settings)
 
 # Project Integration
 
@@ -171,5 +181,8 @@ void UScenarioService::StartService()
 
 ## USaveGameActorComponent & ULevelObjectRestorer
 
-- ...
-
+- `ULevelObjectRestorer` is a `USaveGameModule` that can save and restore objects nested somewhere within a game world (actors, components, game modes, player states, ...)
+    - Registered objects need to provide a unique ID that can identify them against other objects, so states are restored properly
+    - Registered objects will automatically save and restore all properties with the "SaveGame" UPROPERTY specifier
+- `USaveGameActorComponent` is a component designed to take over level object registration in a convenient fashion
+    - It can be slapped on to any level actor (NOT runtime spawned actor) and allows various customization options via its settings
