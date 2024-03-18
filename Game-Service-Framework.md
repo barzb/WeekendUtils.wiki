@@ -92,6 +92,7 @@ class USaveGameList_VM: public UMVVMViewModelBase, public FGameServiceUser { ...
 // Class implementation:
 USaveGameList_VM::USaveGameList_VM()
 {
+	// (i) ServiceDependencies was inherited from FGameServiceUser
 	ServiceDependencies.Add<USaveGameService>();
 }
 
