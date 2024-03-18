@@ -109,8 +109,8 @@ SaveSlotNames =
 
 ## Save Game Header
 
-- By default, custom save game headers are only supported by the `UModularSaveGame` implementation
 - Headers are supposed to provide meta information about the save game (like a compatibility version, when it was last saved or loaded, ...)
+- By default, custom save game headers are only supported by the `UModularSaveGame` implementation
 - `FSimpleSaveGameHeaderData` is a default implementation that contains various meta information and which level the game was saved in
     - This struct is used by the `UModularSaveGame`
 - It is recommended to think about which data to store here as early as possible, to avoid incompatibilities later on
