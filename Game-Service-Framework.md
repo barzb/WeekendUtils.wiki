@@ -40,7 +40,7 @@ On first glance, this will look familiar to how Subsystems work:
 ![WeekendUtils-GameService (1)](https://github.com/barzb/UnrealWeekendUtils/assets/14543036/7ce4278c-6c6f-450c-9f7b-d38938674889)
 
 
-### StartService
+### Start Service
 
 - All registered services are started by `UWorldServiceRunner` (WorldSubsystem) - _before_ any actors receive `BeginPlay()`
 - Services with dependencies to other services will be started after their dependencies have started
@@ -49,12 +49,12 @@ On first glance, this will look familiar to how Subsystems work:
     - It is recommended to always configure all used services by environment via `UGameServiceConfig`
     - Interface-registered services and abstract services cannot be started on demand, because no implementation-class can be determined
 
-### TickService
+### Tick Service
 
 - Services that overwrite `IsTickable()` to be true will be ticked automatically by the `UWorldServiceRunner`
     - The result of `IsTickable()` is allowed to change at runtime, it will be re-evaluated each tick
 
-### ShutdownService
+### Shutdown Service
 
 - Services with the "ShutdownWithWorld" lifetime are shut down and destroyed when the world cleans up - _after_ all actors receive `EndPlay()`
     - Service users in the actor framework can safely access service dependencies in their EndPlay to clean up
@@ -63,9 +63,9 @@ On first glance, this will look familiar to how Subsystems work:
     - The only exception are services with the "ShutdownWithGameInstance" lifetime, which will keep running uninterrupted
 - Once the application closes and the GameInstance shuts down, the remaining services are shut down with it
 
-## Use & Find GameService
+## Use & Find Game Services
 
-- Classes inheriting `FGameServiceUser` gain access to various utilities to use service depenencies
+- Classes inheriting `FGameServiceUser` gain access to various utilities to use service dependencies
     - `FGameServiceUser::UseGameService()` will always return the service reference, no valid checks needed. Missing services are started on demand
     - `FGameServiceUser::FindOptionalGameService()` will return a service pointer that may be invalid, should the service not be configured in the current environment
 - `UGameServiceLocator::FindService` behaves similar to `FGameServiceUser::FindOptionalGameService()` without needing to inherit `FGameServiceUser`
