@@ -114,7 +114,7 @@ void UCurrentSaveGame_VM::BeginUsage()
     - Systems that you would otherwise create a `UWorldSubsystem` for
     - Systems that process data of - or make decisions about - the state of the game world, like a scenario director, feature balancing system, ...
     - Systems that you want to mock for tests
-- This framework is a tool, not a rule. You should always evaluate the benefit from using a service in comparison to an actor or component, or even a subsystem
+- Services are a tool, not a rule. You should always evaluate the benefit from using a service in comparison to an actor or component, or even a subsystem
 - Do not misuse the framework for use-cases it was not designed for
 
 ### Examples
