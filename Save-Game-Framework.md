@@ -164,7 +164,6 @@ void UScenarioService::StartService()
 - Can also be run via menu bar: Tools → Editor Utility Widgets → PIE SaveGame
 - When enabling the `Restore Custom SaveGame` checkbox, you can pick a local save game file or preset to restore when starting PIE
     - This setting is saved locally only for your editor instance
-- 
 
 ## USaveGameEditor
 
