@@ -44,7 +44,7 @@
 
 ### Preloading
 
-- The process of reading and deserializing a save game file to a `USaveGame` object, without restoring it's state
+- The process of reading and deserializing a save game file to a `USaveGame` object, without restoring its state
 - This is usually done at application start, to populate the list of save games the player can load from, and to determine the most recent save game for continuing
 
 # Architecture
