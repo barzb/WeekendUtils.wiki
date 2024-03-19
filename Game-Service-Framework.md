@@ -26,8 +26,8 @@
 
 - `UGameServiceManager` (EngineSubsystem) runs and maintains service instances
     - Access should flow through `FGameServiceUser` or `UGameServiceLocator`, not through `UGameServiceManager`
-- Project-specific `UGameServiceConfig` classes register services by register-class and implementation-class
-    - Services can be registered by interface, but it's rarely necessary since games have not many use-cases for multiple implementations
+- Project-specific `UGameServiceConfig` classes register services by register-class (key) and implementation-class (value)
+    - Services can be registered by interface (as register-class), but it's rarely necessary since games have not many use-cases for multiple implementation
     - Configs are similar to dependency containers and discretely define which services a game environment needs
 - Service users define their dependencies (via register-class, not caring about which implementation-class is behind)
     - Service users should NEVER cast the service to a specific implementation-class
