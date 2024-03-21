@@ -96,7 +96,7 @@ public:
 	{
 		// This instanced object acts as a template object for the registered service and passes all
 		// "Config" properties to the started service:
-		TimeServiceConfig = CreateDefaultSubobject<UTimeService>("TimeServiceConfig");
+		TimeServiceTemplate= CreateDefaultSubobject<UTimeService>("TimeServiceTemplate");
 	}
 
 	virtual void Configure() override
@@ -107,7 +107,7 @@ public:
 		AddService<USaveGameService>(); // Implementation = RegisterClass
 		AddService<IResourceProviderServiceInterface, UResourceProviderService>();
 		AddService<UScenarioService>(ScenarioServiceClass);
-		AddService<UTimeService>(*TimeServiceConfig); // Implementation based on Template
+		AddService<UTimeService>(*TimeServiceTemplate); // Implementation based on Template
 	}
 
 protected:
@@ -117,7 +117,7 @@ protected:
 
 	// This service instance template can be configured in the "Game Services" project settings:
 	UPROPERTY(Instanced, EditAnywhere, NoClear)
-	TObjectPtr<UTimeService> TimeServiceConfig;
+	TObjectPtr<UTimeService> TimeServiceTemplate;
 };
 ```
 
