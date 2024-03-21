@@ -96,7 +96,7 @@ public:
 	{
 		// This instanced object acts as a template object for the registered service and passes all
 		// "Config" properties to the started service:
-		TimeServiceTemplate= CreateDefaultSubobject<UTimeService>("TimeServiceTemplate");
+		TimeServiceTemplate = CreateDefaultSubobject<UTimeService>("TimeServiceTemplate");
 	}
 
 	virtual void Configure() override
