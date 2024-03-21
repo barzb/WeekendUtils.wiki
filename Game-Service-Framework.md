@@ -82,7 +82,63 @@ On first glance, this will look familiar to how Subsystems work:
 
 # Project Integration
 
-### Inheriting FGameServiceUser
+## Game Service Config
+
+- It is recommended to create one game service config per environment, i.e. "MainMenuGameServiceConfig" and "CoreGameServiceConfig"
+- Game service configs should be implemented in code by deriving from `UGameModeServiceConfigBase`:
+```cpp
+UCLASS(Config = Game, DefaultConfig)
+class UCoreGameServiceConfig : public UGameModeServiceConfigBase
+{
+	GENERATED_BODY()
+public:
+	UCoreGameServiceConfig()
+	{
+		// This instanced object acts as a template object for the registered service and passes all
+		// "Config" properties to the started service:
+		TimeServiceConfig = CreateDefaultSubobject<UTimeService>("TimeServiceConfig");
+	}
+
+	virtual void Configure() override
+	{
+		// This config will be used for all worlds with specified game mode class:
+		RegisterFor<ACoreGameMode>();
+
+		AddService<USaveGameService>(); // Implementation = RegisterClass
+		AddService<IResourceProviderServiceInterface, UResourceProviderService>();
+		AddService<UScenarioService>(ScenarioServiceClass);
+		AddService<UTimeService>(*TimeServiceConfig); // Implementation based on Template
+	}
+
+protected:
+	// This service instance class can be configured in the "Game Services" project settings:
+	UPROPERTY(Config, EditAnywhere, NoClear)
+	TSubclassOf<UScenarioService> ScenarioServiceClass = UScenarioService::StaticClass();
+
+	// This service instance template can be configured in the "Game Services" project settings:
+	UPROPERTY(Instanced, EditAnywhere, NoClear)
+	TObjectPtr<UTimeService> TimeServiceConfig;
+};
+```
+
+- To configure a service template, the game service class must add the "Config" specifier in UCLASS() and all configurable UPROPERTY() members:
+```cpp
+UCLASS(Config = Game, DefaultConfig, Blueprintable)
+class UTimeService : public UGameServiceBase
+{
+	GENERATED_BODY()
+
+protected:
+	UPROPERTY(Config, EditDefaultsOnly)
+	float TimeScale = 1.f;
+
+	UPROPERTY(Config, EditDefaultsOnly)
+	FDateTime CurrentTime = FDateTime(0);
+};
+```
+![game service framework settings](https://github.com/barzb/UnrealWeekendUtils/assets/14543036/ae5f68f5-4946-4bfb-b274-8db1df796007)
+
+## Inheriting FGameServiceUser
 
 - `FGameServiceUser` requires you to do evil multiple inheritance, but view it more like a class extension:
 ```cpp
@@ -108,7 +164,7 @@ void UCurrentSaveGame_VM::BeginUsage()
 ```
 - Service users can also configure SubsystemDependencies and OptionalSubsystemDependencies, but will have to call `WaitForDependencies()` since subsystems may be created at a later point
 
-### When should something be a game service?
+## When should something be a game service?
 
 - This depends entirely on your project's architecture, but here are some use-cases that match the philosophy of the framework:
     - Systems that you would otherwise create a `UWorldSubsystem` for
@@ -117,6 +173,6 @@ void UCurrentSaveGame_VM::BeginUsage()
 - Services are a tool, not a rule. You should always evaluate the benefit from using a service in comparison to an actor or component, or even a subsystem
 - Do not misuse the framework for use-cases it was not designed for
 
-### Examples
+## Examples
 
 - Check out the [WeekendUtilsTests](https://github.com/barzb/UnrealWeekendUtils/tree/main/Plugins/WeekendUtils/Source/WeekendUtilsTests/Private/GameService/Specs) module for implementation and usage examples
