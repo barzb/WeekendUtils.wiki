@@ -87,6 +87,7 @@ On first glance, this will look familiar to how Subsystems work:
 - It is recommended to create one game service config per environment, i.e. "MainMenuGameServiceConfig" and "CoreGameServiceConfig"
 - Game service configs should be implemented in code by deriving from `UGameModeServiceConfigBase`:
 ```cpp
+// [Config = Game, DefaultConfig] Properties are saved into the DefaultGame.ini
 UCLASS(Config = Game, DefaultConfig)
 class UCoreGameServiceConfig : public UGameModeServiceConfigBase
 {
@@ -123,7 +124,10 @@ protected:
 
 - To configure a service template, the game service class must add the "Config" specifier in UCLASS() and all configurable UPROPERTY() members:
 ```cpp
-UCLASS(Config = Game, DefaultConfig, Blueprintable)
+// [Config = Game, DefaultConfig] Properties are saved into the DefaultGame.ini
+// [PerObjectConfig] Properties are saved per instance, otherwise properties are saved for the CDO
+// [Blueprintable] TimeService can be derived by Blueprints
+UCLASS(Config = Game, DefaultConfig, PerObjectConfig, Blueprintable)
 class UTimeService : public UGameServiceBase
 {
 	GENERATED_BODY()
