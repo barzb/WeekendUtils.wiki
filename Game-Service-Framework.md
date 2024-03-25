@@ -140,7 +140,7 @@ protected:
 	FDateTime CurrentTime = FDateTime(0);
 };
 ```
-![game service framework settings](https://github.com/barzb/UnrealWeekendUtils/assets/14543036/ae5f68f5-4946-4bfb-b274-8db1df796007)
+![](https://github.com/barzb/UnrealWeekendUtils/assets/14543036/ae5f68f5-4946-4bfb-b274-8db1df796007)
 
 ## Inheriting FGameServiceUser
 
